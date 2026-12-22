@@ -1,8 +1,8 @@
 # Singapore at NeurIPS 2026
 
-A list of accepted NeurIPS 2026 papers with at least one author from a Singapore institution, filterable by institution and by presentation type (oral, spotlight, poster).
-
 https://zykhoo.github.io/Singapore-NeurIPS2026/
+
+A list of accepted NeurIPS 2026 papers with at least one author from a Singapore institution, filterable by institution and by presentation type (oral, spotlight, poster).
 
 ## Files
 
