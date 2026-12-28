@@ -8,8 +8,9 @@ The choice of source depends on two factors: how urgently the information is nee
 
 | Urgency ↑ / Accuracy → | Low accuracy required | High accuracy required |
 | :--- | :--- | :--- |
-| **High urgency** | **OpenReview** — use the API. | **[PANIC](https://www.pinterest.com/pin/302093087509773541/)** — then combine OpenReview and the conference website. |
+| **High urgency** | **OpenReview** — use the API. | **PANIK**<br><img src="https://i.pinimg.com/originals/1f/4b/ec/1f4bec34799c8a37a2d2ebfdd220a2c5.jpg?nii=t" alt="Panik meme" width="150"><br>Then combine OpenReview and the conference website. |
 | **Low urgency** | **Paper Copilot** — read the JSON file. | **Conference website** — scrape the official paper listings. |
+
 
 Here, accuracy refers not just to whether individual records are correct, but also to whether the list of accepted papers is complete and their presentation details are up to date.
 
