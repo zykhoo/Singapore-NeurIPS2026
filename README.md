@@ -1,3 +1,133 @@
+# Where to find conference information
+
+A practical guide to scraping information about papers accepted at computer science and AI conferences.
+
+## 1. Choosing where to scrape from
+
+The choice of source depends on two factors: how urgently the information is needed and how accurate and complete it needs to be.
+
+| Urgency ↑ / Accuracy → | Low accuracy required | High accuracy required |
+| :--- | :--- | :--- |
+| **High urgency** | **OpenReview** — use the API. | **[PANIC](https://www.pinterest.com/pin/302093087509773541/)** — then combine OpenReview and the conference website. |
+| **Low urgency** | **Paper Copilot** — read the JSON file. | **Conference website** — scrape the official paper listings. |
+
+Here, accuracy refers not just to whether individual records are correct, but also to whether the list of accepted papers is complete and their presentation details are up to date.
+
+## 2. Sources of information
+
+### Paper Copilot — low urgency, low accuracy required
+
+[Paper Copilot](https://papercopilot.com/) aggregates information about papers from major AI and computer science conferences.
+
+- Conference paper data is available in JSON files, so the scraper generally just needs to locate and read the relevant JSON file.
+- It is convenient for gathering information across conferences and years without writing a separate scraper for each conference.
+- However, Paper Copilot sometimes misses papers. Do not assume that its paper list is exhaustive.
+
+### OpenReview — high urgency, low accuracy required
+
+[OpenReview](https://openreview.net/) provides an API that can be used to obtain information about papers and their authors programmatically.
+
+- Use the [OpenReview API](https://docs.openreview.net/) to retrieve papers for the relevant conference, year and track.
+- Where the data is publicly available, the API makes it possible to gather large amounts of information quickly.
+- Check the acceptance status of submissions where available; not every submission on OpenReview is an accepted paper.
+- The information may not be as complete or up to date as the official conference website, particularly for sessions and presentation types (oral, spotlight or poster).
+- This approach works best when the conference is approaching and the relevant OpenReview records are already publicly available.
+
+### Conference website — low urgency, high accuracy required
+
+The official website of the respective conference is generally the preferred source for the final list of accepted papers and presentation details.
+
+- Find the conference's accepted-papers page, virtual conference programme or schedule.
+- Conference websites often require conference-specific scrapers because their structures differ.
+- For websites that expose the information directly in HTML, Python's `BeautifulSoup` is typically sufficient. If the page loads its data dynamically, check whether there is an underlying JSON endpoint before resorting to browser automation.
+- Conference websites are often updated in the final one or two weeks before the conference. Once the official programme is available, scrape directly from it.
+- Cross-check the paper count against any officially published acceptance statistics, where available.
+
+### PANIC — high urgency, high accuracy required
+
+First, [panic](https://www.pinterest.com/pin/302093087509773541/).
+
+Then combine the conference website with OpenReview:
+
+1. Retrieve the available papers and metadata from OpenReview using its API.
+2. Scrape the latest paper listings and programme from the conference website.
+3. Match papers using their OpenReview links or forum IDs where possible; otherwise, use titles and author names.
+4. Use the conference website as the primary source for accepted-paper lists, sessions and presentation types. Use OpenReview to enrich records with additional paper and author information.
+5. Identify missing papers, unmatched records and discrepancies between the sources. Where the programme is not yet final, mark fields as pending rather than guessing.
+6. Re-scrape the official conference website when its final programme is released or updated (often approximately one or two weeks before the conference).
+
+High urgency does not necessarily mean that the final information is already available. Combining both sources should help maximise coverage, but some information may still need to be verified later.
+
+## 3. Which papers should be scraped?
+
+For major AI conferences, the tracks of interest are typically:
+
+| Track | What to collect |
+| --- | --- |
+| Main track | Accepted research papers |
+| Datasets and Benchmarks track | Accepted papers on datasets, benchmarks and evaluation |
+| Position Papers track | Accepted position papers |
+
+Track names and availability vary by conference and year. The above refers to the main conference programme; workshop papers, tutorials and other associated events are generally outside the scope unless specifically required.
+
+## 4. What information should be scraped?
+
+### Paper-level information
+
+| Field | Preferred source | Notes |
+| --- | --- | --- |
+| Conference and year | Conference website | Useful when combining data across conferences. |
+| Track | Conference website | Main, Datasets and Benchmarks, Position Papers, etc. |
+| Paper title | Conference website / OpenReview | Retain the original title. |
+| Authors | Conference website / OpenReview | Retain the original author order. |
+| Session | Conference website | Session name, identifier or listing, where available. |
+| Presentation type | Conference website | Oral, spotlight, poster or other designation, where applicable. |
+| OpenReview link | Conference website | The link provides access to additional paper and author information. |
+| OpenReview forum ID | OpenReview | Useful for matching and deduplicating records. |
+| Conference paper URL | Conference website | Useful for reference and verification. |
+
+### Author-level information
+
+Starting from the OpenReview link associated with each paper:
+
+1. Retrieve the authors and their associated OpenReview profile IDs, where available.
+2. Follow the author IDs to the corresponding OpenReview profiles.
+3. Retrieve their institutional affiliations from the profiles, where available.
+
+| Field | Notes |
+| --- | --- |
+| Author name | Name as listed on the paper. |
+| Author order | Position in the author list. |
+| OpenReview profile ID | Stable identifier for matching authors across papers. |
+| OpenReview profile URL | Link to the author's profile. |
+| Institution(s) | Record the affiliation(s) where available. |
+
+An author's current OpenReview profile affiliation may differ from their affiliation at the time of publication. Where historical affiliations are required, check the paper itself or the applicable dated history in the author's profile. Some authors may not have publicly accessible profiles or complete affiliation information.
+
+## 5. Recommended scraping workflow
+
+```
+Conference website
+    └── Accepted-papers list / programme
+          ├── Title, authors, track
+          ├── Session and presentation type
+          └── OpenReview link
+                └── OpenReview paper record
+                      └── Author names and profile IDs
+                            └── OpenReview author profiles
+                                  └── Institutions
+```
+
+If urgency is high, start with OpenReview instead and supplement the records with the official conference programme as soon as it becomes available.
+
+For downstream use, it is useful to maintain two linked datasets:
+
+- **Papers:** one row per accepted paper, containing its metadata, presentation details and source links.
+- **Paper–author records:** one row per author per paper, containing the author's order, OpenReview profile ID and institutional affiliation.
+
+Keep source URLs and the date on which the data was retrieved so that the dataset can be checked and updated later.
+
+
 # Singapore at NeurIPS 2026 — Technical documentation
 
 **Website:** [Singapore at NeurIPS 2026](https://zykhoo.github.io/Singapore-NeurIPS2026/)  
